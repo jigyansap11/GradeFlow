@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GradeFlow - Assessment &amp; Grade Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <a href="index.html" class="gradeflow-logo" aria-label="GradeFlow Home">
+          <span class="logo-g">G</span><span class="logo-rade">RADE</span><span class="logo-f">F</span><span class="logo-low">LOW</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="tracker.html" class="active">Grade Tracker</a>
+          <a href="index.html#resourcesGrid">Subjects &amp; PDFs</a>
+        </nav>
+      </div>
+      <div class="nav-actions">
+        <a href="index.html" class="nav-pill-btn outline">← Back to Dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-header">
+      <div>
+        <h2>Assessment &amp; Grade Tracker</h2>
+        <p id="trackerSubtitle">Log formative &amp; summative Criterion scores (0-8) for each of your MYP subjects.</p>
+      </div>
+    </section>
+
+    <section class="tracker-card">
+      <div class="tracker-header">
+        <div>
+          <h3 id="activeSubjectHeading">Subject Criterion Breakdown</h3>
+          <p class="tracker-sub">Select a subject to view or add Criteria A, B, C &amp; D assessment bars</p>
+        </div>
+
+        <div class="tracker-controls">
+          <select id="trackerSubjectSelect" aria-label="Select subject"></select>
+          <button type="button" class="nav-pill-btn" id="toggleAddGradeBtn">+ Add Grade</button>
+        </div>
+      </div>
+
+      <!-- Add Formative / Summative Grade Form -->
+      <form id="addGradeForm" class="add-grade-form">
+        <input type="text" id="taskTitleInput" placeholder="Assessment name (e.g., FA1 Unit 1 Criterion A)" required>
+        <input type="text" id="taskTopicInput" placeholder="Topic (e.g., Stoichiometry)" required>
+        <select id="taskCriterionSelect" aria-label="Criterion">
+          <option value="A">Criterion A</option>
+          <option value="B">Criterion B</option>
+          <option value="C">Criterion C</option>
+          <option value="D">Criterion D</option>
+        </select>
+        <select id="taskScoreSelect" aria-label="Score out of 8">
+          <option value="8">Score: 8 / 8</option>
+          <option value="7" selected>Score: 7 / 8</option>
+          <option value="6">Score: 6 / 8</option>
+          <option value="5">Score: 5 / 8</option>
+          <option value="4">Score: 4 / 8</option>
+          <option value="3">Score: 3 / 8</option>
+          <option value="2">Score: 2 / 8</option>
+          <option value="1">Score: 1 / 8</option>
+        </select>
+        <button type="submit" class="nav-pill-btn">Save</button>
+      </form>
+
+      <!-- Criterion A-D Solid Bar Chart + Legend -->
+      <div class="chart-layout" id="assessmentChartArea"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>GradeFlow • Personalized IB MYP Grades &amp; Study Hub</p>
+  </footer>
+
+  <script>
+    const currentUser = JSON.parse(localStorage.getItem("gradeflow_current_user") || "null");
+
+    function getStorageKey(suffix) {
+      const userKey = currentUser ? currentUser.email : "guest";
+      return `gradeflow_${userKey}_${suffix}`;
+    }
+
+    function getAssessmentsMap() {
+      return JSON.parse(localStorage.getItem(getStorageKey("assessments")) || "{}");
+    }
+
+    function setAssessmentsMap(map) {
+      localStorage.setItem(getStorageKey("assessments"), JSON.stringify(map));
+    }
+
+    const trackerSubjectSelect = document.getElementById("trackerSubjectSelect");
+    const toggleAddGradeBtn = document.getElementById("toggleAddGradeBtn");
+    const addGradeForm = document.getElementById("addGradeForm");
+    const assessmentChartArea = document.getElementById("assessmentChartArea");
+    const activeSubjectHeading = document.getElementById("activeSubjectHeading");
+    const trackerSubtitle = document.getElementById("trackerSubtitle");
+
+    const defaultSubjects = [
+      "Mathematics", "English", "Physics", "Chemistry", "Biology",
+      "Spanish", "French", "Hindi", "Humanities", "History",
+      "Psychology", "Creative Media", "Business Management",
+      "Design", "Physical Education - PE", "Visual Arts", "Dance", "Drama"
+    ];
+
+    const subjectsList = currentUser && currentUser.subjects && currentUser.subjects.length > 0
+      ? currentUser.subjects
+      : defaultSubjects;
+
+    if (currentUser) {
+      trackerSubtitle.textContent = `${currentUser.name} (${currentUser.year}) • Target MYP Grade: Level ${currentUser.targetGrade || 7}`;
+    }
+
+    trackerSubjectSelect.innerHTML = subjectsList
+      .map(subj => `<option value="${subj}">${subj}</option>`)
+      .join("");
+
+    toggleAddGradeBtn.addEventListener("click", () => {
+      addGradeForm.classList.toggle("hidden");
+    });
+
+    trackerSubjectSelect.addEventListener("change", renderAssessmentChart);
+
+    addGradeForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const subject = trackerSubjectSelect.value;
+      const title = document.getElementById("taskTitleInput").value.trim();
+      const topic = document.getElementById("taskTopicInput").value.trim();
+      const criterion = document.getElementById("taskCriterionSelect").value;
+      const score = Number(document.getElementById("taskScoreSelect").value);
+
+      if (!title || !topic) return;
+
+      const map = getAssessmentsMap();
+      if (!map[subject]) map[subject] = [];
+      map[subject].push({
+        id: Date.now(),
+        title,
+        topic,
+        criterion,
+        score
+      });
+      setAssessmentsMap(map);
+
+      addGradeForm.reset();
+      renderAssessmentChart();
+    });
+
+    function deleteAssessment(subject, taskId) {
+      const map = getAssessmentsMap();
+      if (!map[subject]) return;
+      map[subject] = map[subject].filter(t => t.id !== taskId);
+      setAssessmentsMap(map);
+      renderAssessmentChart();
+    }
+
+    function renderAssessmentChart() {
+      const subject = trackerSubjectSelect.value;
+      activeSubjectHeading.textContent = `${subject} - Criterion Breakdown`;
+
+      const map = getAssessmentsMap();
+      const tasks = map[subject] || [];
+
+      const criteriaLabels = {
+        A: "A: Knowing & understanding",
+        B: "B: Inquiring & designing",
+        C: "C: Processing & evaluating",
+        D: "D: Reflecting on impacts"
+      };
+
+      const barsByCrit = { A: [], B: [], C: [], D: [] };
+      tasks.forEach((task, index) => {
+        const colorClass = `bar-c${index % 6}`;
+        const heightPct = (task.score / 8) * 100;
+        barsByCrit[task.criterion].push(`
+          <div 
+            class="score-bar ${colorClass}" 
+            style="height: ${heightPct}%;" 
+            data-tooltip="${task.title} (${task.topic}): ${task.score}/8"
+          ></div>
+        `);
+      });
+
+      const legendHTML =
+        tasks.length === 0
+          ? `<div style="color:var(--text-muted); font-size:0.84rem; padding:0.5rem;">
+               No assessments logged for <strong>${subject}</strong> yet.<br><br>
+               Use the form above to add a formative or summative score (0-8)!
+             </div>`
+          : tasks
+              .map((task, index) => {
+                const colorClass = `bar-c${index % 6}`;
+                return `
+                  <div class="legend-item">
+                    <div style="display:flex; align-items:center; gap:0.55rem; overflow:hidden;">
+                      <span class="legend-swatch ${colorClass}"></span>
+                      <div style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                        <strong>${task.title}</strong>
+                        <div style="font-size:0.72rem; color:var(--text-muted);">${task.topic} • Crit ${task.criterion} (${task.score}/8)</div>
+                      </div>
+                    </div>
+                    <button class="delete-task-btn" onclick="deleteAssessment('${subject.replace(/'/g, "\\'")}', ${task.id})" title="Remove">✕</button>
+                  </div>
+                `;
+              })
+              .join("");
+
+      assessmentChartArea.innerHTML = `
+        <div>
+          <div class="chart-grid-box">
+            <div class="y-axis-labels">
+              <span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span><span>0</span>
+            </div>
+            <div class="grid-lines">
+              <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+            </div>
+            <div class="criterion-col">${barsByCrit.A.join("")}</div>
+            <div class="criterion-col">${barsByCrit.B.join("")}</div>
+            <div class="criterion-col">${barsByCrit.C.join("")}</div>
+            <div class="criterion-col">${barsByCrit.D.join("")}</div>
+          </div>
+          <div class="x-axis-labels">
+            <span>${criteriaLabels.A}</span>
+            <span>${criteriaLabels.B}</span>
+            <span>${criteriaLabels.C}</span>
+            <span>${criteriaLabels.D}</span>
+          </div>
+        </div>
+        <div class="chart-legend">${legendHTML}</div>
+      `;
+    }
+
+    renderAssessmentChart();
+  </script>
+</body>
+</html>

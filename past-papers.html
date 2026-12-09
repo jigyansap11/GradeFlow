@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GradeFlow - Past Papers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page-category="PAST_PAPERS">
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <a href="index.html" class="gradeflow-logo" aria-label="GradeFlow Home">
+          <span class="logo-g">G</span><span class="logo-rade">RADE</span><span class="logo-f">F</span><span class="logo-low">LOW</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="tracker.html">Grade Tracker</a>
+          <a href="resources-hub.html" class="active">Subjects &amp; PDFs</a>
+          <a href="syllabuses.html">Syllabuses &amp; Notes</a>
+        </nav>
+      </div>
+      <div class="nav-actions" id="authActions"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-header">
+      <div>
+        <a href="resources-hub.html" style="font-size:0.85rem; font-weight:600; color:var(--text-muted); text-decoration:none;">← Back to Resource Options</a>
+        <h2 style="margin-top:0.35rem;">Past Papers &amp; Practice Sets 📝</h2>
+        <p id="welcomeSubtitle">Showing past papers tailored strictly to your chosen subjects.</p>
+      </div>
+      <div class="year-selector-box" id="guestYearBox">
+        <span>Choose your year group:</span>
+        <div class="pill-row" id="gradeFilters">
+          <button class="filter-btn active" data-grade="ALL">All Years</button>
+          <button class="filter-btn" data-grade="MYP 3">MYP-3</button>
+          <button class="filter-btn" data-grade="MYP 4">MYP-4</button>
+          <button class="filter-btn" data-grade="MYP 5">MYP-5</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="profile-strip hidden" id="profileStrip"></section>
+
+    <section class="controls" aria-label="Filter past papers">
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search your past papers by subject or criteria...">
+      </div>
+
+      <div class="filter-row-secondary">
+        <div class="select-wrap">
+          <label for="subjectSelect">My Subject:</label>
+          <select id="subjectSelect"></select>
+        </div>
+
+        <button id="savedToggle" class="saved-btn" aria-pressed="false">
+          ★ Saved Only (<span id="savedCount">0</span>)
+        </button>
+      </div>
+    </section>
+
+    <section aria-live="polite">
+      <div class="results-meta"><span id="resultsCount">Past Papers</span></div>
+      <div class="resources-grid" id="resourcesGrid"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="lessonModal" style="display:none;" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width: 720px;">
+      <div class="modal-header">
+        <div>
+          <span class="badge" id="lessonBadge">MYP 4</span>
+          <h3 id="lessonTitle" style="margin-top:0.4rem;">Past Paper Title</h3>
+        </div>
+        <button class="close-modal-btn" id="closeLessonModal" aria-label="Close preview">✕</button>
+      </div>
+      <div id="lessonBody" class="lesson-content"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>GradeFlow • Personalized IB MYP Grades &amp; Study Hub</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GradeFlow - Choose Study Resource Type</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <a href="index.html" class="gradeflow-logo" aria-label="GradeFlow Home">
+          <span class="logo-g">G</span><span class="logo-rade">RADE</span><span class="logo-f">F</span><span class="logo-low">LOW</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="tracker.html">Grade Tracker</a>
+          <a href="resources-hub.html" class="active">Subjects &amp; PDFs</a>
+          <a href="index.html#continueSection">Continue Studying</a>
+        </nav>
+      </div>
+      <div class="nav-actions" id="authActions"></div>
+    </div>
+  </header>
+
+  <main class="container" style="max-width: 960px;">
+    <section class="hero-header">
+      <div>
+        <h2>Syllabuses, Notes &amp; Past Papers</h2>
+        <p id="welcomeSubtitle">Choose what you want to revise today — filtered automatically to your MYP subjects.</p>
+      </div>
+      <div class="year-selector-box" id="guestYearBox">
+        <span>Choose your year group:</span>
+        <div class="pill-row" id="gradeFilters">
+          <button class="filter-btn active" data-grade="ALL">All Years</button>
+          <button class="filter-btn" data-grade="MYP 3">MYP-3</button>
+          <button class="filter-btn" data-grade="MYP 4">MYP-4</button>
+          <button class="filter-btn" data-grade="MYP 5">MYP-5</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="profile-strip hidden" id="profileStrip"></section>
+
+    <!-- Two Big Category Choice Cards -->
+    <section class="feature-cards" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 1rem;">
+      <div class="feature-card blue" style="padding: 2rem;" onclick="window.location.href='syllabuses.html'">
+        <div class="feature-card-top" style="font-size: 1.5rem;">
+          <span>📘</span>
+          <span>→</span>
+        </div>
+        <h3 style="font-size: 1.35rem; margin-top: 0.75rem;">Syllabuses, Notes &amp; Formula Booklets</h3>
+        <p style="margin-top: 0.5rem;">
+          View official MYP subject guides, structured revision notes, and data/formula booklets tailored to your chosen subjects.
+        </p>
+      </div>
+
+      <div class="feature-card teal" style="padding: 2rem;" onclick="window.location.href='past-papers.html'">
+        <div class="feature-card-top" style="font-size: 1.5rem;">
+          <span>📝</span>
+          <span>→</span>
+        </div>
+        <h3 style="font-size: 1.35rem; margin-top: 0.75rem;">Past Papers &amp; Practice Sets</h3>
+        <p style="margin-top: 0.5rem;">
+          Practice with MYP assessment papers and criterion-based questions matched strictly to your subjects and levels.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>GradeFlow • Personalized IB MYP Grades &amp; Study Hub</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

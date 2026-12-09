@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GradeFlow - Study Smarter, Not Harder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <a href="index.html" class="gradeflow-logo" aria-label="GradeFlow Home">
+          <span class="logo-g">G</span><span class="logo-rade">RADE</span><span class="logo-f">F</span><span class="logo-low">LOW</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html" class="active">Home</a>
+          <a href="tracker.html">Grade Tracker</a>
+          <a href="resources-hub.html">Subjects &amp; PDFs</a>
+          <a href="#continueSection">Continue Studying</a>
+        </nav>
+      </div>
+      <div class="nav-actions" id="authActions">
+        <a href="onboarding.html#login" class="nav-pill-btn outline">LOG IN</a>
+        <a href="onboarding.html" class="nav-pill-btn">SIGN UP</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-header">
+      <div>
+        <h2>Study smarter, not harder.</h2>
+        <p id="welcomeSubtitle">Welcome, Guest • Click Sign Up to personalize your MYP subjects &amp; grades</p>
+      </div>
+      <div class="year-selector-box" id="guestYearBox">
+        <span>Choose your year group:</span>
+        <div class="pill-row" id="gradeFilters">
+          <button class="filter-btn active" data-grade="ALL">All Years</button>
+          <button class="filter-btn" data-grade="MYP 3">MYP-3</button>
+          <button class="filter-btn" data-grade="MYP 4">MYP-4</button>
+          <button class="filter-btn" data-grade="MYP 5">MYP-5</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="profile-strip hidden" id="profileStrip"></section>
+
+    <!-- 3 Pastel Quick Action Cards -->
+    <section class="feature-cards" aria-label="Quick actions">
+      <div class="feature-card blue" onclick="window.location.href='tracker.html'">
+        <div class="feature-card-top"><span>📊</span><span>→</span></div>
+        <h3>Grade Tracker</h3>
+        <p>Log formative &amp; summative scores (0-8) across Criteria A, B, C &amp; D.</p>
+      </div>
+
+      <div class="feature-card teal" onclick="window.location.href='resources-hub.html'">
+        <div class="feature-card-top"><span>📚</span><span>→</span></div>
+        <h3>Syllabuses &amp; Past Papers</h3>
+        <p>Choose between Syllabuses &amp; Notes or Past Papers tailored to your subjects.</p>
+      </div>
+
+      <div class="feature-card lavender" onclick="window.location.href='onboarding.html#edit'">
+        <div class="feature-card-top"><span>⚙️</span><span>→</span></div>
+        <h3>Edit Subjects &amp; Grades</h3>
+        <p>Update your chosen subjects, levels, and starting MYP grades.</p>
+      </div>
+    </section>
+
+    <!-- Compact Grade Tracker Bar -->
+    <section id="gradeTrackerSection" style="margin-bottom: 1.5rem;">
+      <h3 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.6rem;">Grade Tracker →</h3>
+      <div class="continue-bar" id="gradeTrackerBar" style="cursor:pointer;" onclick="window.location.href='tracker.html'">
+        <div class="continue-info">
+          <div class="subject-icon-box" style="background-color: var(--pastel-blue);">📊</div>
+          <div>
+            <strong style="font-size: 0.92rem;">No formative or summative grades logged yet</strong>
+            <div style="font-size: 0.78rem; color: var(--text-muted);">Click here to open your Criterion A-D bar chart and log scores for each subject.</div>
+          </div>
+        </div>
+        <button class="resume-btn" type="button">Open Grade Tracker →</button>
+      </div>
+    </section>
+
+    <!-- Continue Studying Bar -->
+    <section id="continueSection" style="margin-bottom: 2rem;">
+      <h3 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.6rem;">Continue Studying →</h3>
+      <div class="continue-bar" id="continueBar">
+        <div class="continue-info">
+          <div class="subject-icon-box">📚</div>
+          <div>
+            <strong style="font-size: 0.92rem;">No recent lessons yet</strong>
+            <div style="font-size: 0.78rem; color: var(--text-muted);">Open any syllabus, past paper, or formula booklet and it will appear here automatically.</div>
+          </div>
+        </div>
+        <button class="resume-btn" type="button" onclick="window.location.href='resources-hub.html'">Browse resources →</button>
+      </div>
+    </section>
+
+    <!-- Find a Resource -->
+    <section class="controls" id="resourcesSection" aria-label="Find a resource">
+      <h3 style="font-size: 1.15rem;">My Subject Resources, Syllabuses &amp; Past Papers 🔍</h3>
+      <div class="search-bar">
+        <input 
+          type="text" 
+          id="searchInput" 
+          placeholder="Search syllabuses, past papers, formula booklets, or criteria..."
+          aria-label="Search study resources"
+        >
+      </div>
+
+      <div class="filter-row-secondary">
+        <div class="select-wrap">
+          <label for="subjectSelect">Subject:</label>
+          <select id="subjectSelect">
+            <option value="ALL">All Subjects</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="English">English</option>
+            <option value="Sciences">Sciences</option>
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Biology">Biology</option>
+            <option value="Spanish">Spanish</option>
+            <option value="French">French</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Humanities">Humanities</option>
+            <option value="History">History</option>
+            <option value="Psychology">Psychology</option>
+            <option value="Creative Media">Creative Media</option>
+            <option value="Business Management">Business Management</option>
+            <option value="Design">Design</option>
+            <option value="Physical Education - PE">Physical Education - PE</option>
+            <option value="Visual Arts">Visual Arts</option>
+            <option value="Dance">Dance</option>
+            <option value="Drama">Drama</option>
+          </select>
+
+          <label for="typeSelect" style="margin-left:0.5rem;">Type:</label>
+          <select id="typeSelect">
+            <option value="ALL">All Types</option>
+            <option value="Syllabus & Notes">Syllabus &amp; Notes</option>
+            <option value="Formula Booklet">Formula Booklet</option>
+            <option value="Past Paper">Past Paper</option>
+          </select>
+        </div>
+
+        <button id="savedToggle" class="saved-btn" aria-pressed="false">
+          ★ Saved Only (<span id="savedCount">0</span>)
+        </button>
+      </div>
+    </section>
+
+    <section aria-live="polite">
+      <div class="results-meta"><span id="resultsCount">Resources</span></div>
+      <div class="resources-grid" id="resourcesGrid"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="lessonModal" style="display:none;" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width: 720px;">
+      <div class="modal-header">
+        <div>
+          <span class="badge" id="lessonBadge">MYP 5</span>
+          <h3 id="lessonTitle" style="margin-top:0.4rem;">Lesson Title</h3>
+        </div>
+        <button class="close-modal-btn" id="closeLessonModal" aria-label="Close lesson">✕</button>
+      </div>
+      <div id="lessonBody" class="lesson-content"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>GradeFlow • Personalized IB MYP Grades &amp; Study Hub</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
